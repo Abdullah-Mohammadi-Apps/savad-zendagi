@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سواد زندگی</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#06141a">
+<meta name="claude:search" content="آموزش سواد دری و فارسی برای بزرگسالان: درس‌های الفبا، خواندن، ساختن کلمه، تمرین نوشتن، اعداد و تابلوهای روزمره. Persian and Dari adult literacy course.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06141a;--card:#0d232b;--ink:#eefaf7;--mute:#9dc0bd;--mint:#6fcfab;--amber:#d9b473;--sky:#7fb8c9;--line:#214650;--no:#ff7d7d;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}*{box-sizing:inherit}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:18px/1.9 Vazirmatn,Tahoma,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+h1{font-size:2.4rem;font-weight:900;margin:8px 0;}
+h2{font-size:1.2rem;margin:32px 0 8px;padding-bottom:6px;background:linear-gradient(90deg,transparent,var(--mint),var(--sky),transparent) bottom/200% 2px no-repeat;}
+button{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;min-height:56px;min-width:56px;padding:4px 14px;cursor:pointer;transition:transform .2s,border-color .2s}
+button:hover,button:focus-visible{border-color:var(--sky);outline:0}button:active{transform:scale(.95)}
+.main{border-color:var(--mint);color:var(--mint);font-weight:700;}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.hero{display:block;width:100%;height:60px}.hero path{fill:none;stroke:var(--mint);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.5s ease forwards}
+.bar{height:8px;background:var(--line);border-radius:8px}.bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--mint),var(--sky));animation:grow 1.2s ease}
+.list{position:relative;padding-inline-start:26px}
+.list:before{content:"";position:absolute;inset-inline-start:7px;top:0;bottom:0;width:3px;background:linear-gradient(var(--mint),var(--sky),var(--amber));}
+.list button{position:relative;width:100%;display:flex;justify-content:space-between;align-items:center;margin:10px 0;text-align:start;animation:in .5s both}
+.list button:before{content:"";position:absolute;inset-inline-start:-25px;top:calc(50% - 7px);width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--sky)}
+.list button.done:before{background:var(--mint);border-color:var(--mint);}
+.big{font-size:2rem;font-weight:700}
+.paper{font-size:7rem;font-weight:900;text-align:center;line-height:1.7;border:2px solid var(--sky);border-radius:20px;color:#fff;background:repeating-linear-gradient(var(--card) 0 47px,var(--line) 47px 48px);animation:in .4s}
+canvas{width:100%;height:220px;background:var(--card);border:2px dashed var(--amber);border-radius:16px;touch-action:none;}
+.ok{border-color:var(--mint);color:var(--mint);}.no{border-color:var(--no);color:var(--no);animation:shake .3s}
+.note{color:var(--mute);font-size:.9rem}
+.list button:disabled{opacity:.45;cursor:default}
+.today{border:1.5px solid var(--amber);border-radius:18px;padding:12px 16px;}.today p{margin:4px 0}.today .main{width:100%;margin-top:8px}
+.spark{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;background:currentColor;animation:fly .9s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes grow{from{width:0}}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+@keyframes shake{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+@keyframes fly{to{transform:translate(var(--x),var(--y));opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}.spark{display:none}}
+.today{margin:12px 0}.today h2{margin-top:0}
+.paper.eq{font-size:clamp(2.4rem,11vw,4.5rem)}
+.pics{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;font-size:1.7rem;margin:12px 0}.group{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:4px 8px;border:1px solid var(--line);border-radius:12px;max-width:100%}.sh{display:inline-block;animation:in .4s both}.group.gone{opacity:.3}
+input,select{font:inherit;width:100%;min-height:52px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:4px 12px}
+</style></head><body><main id="app"></main>
+<script src="sounds.js"></script>
+<script>
+// [حروف تازه، کلمه‌ها، جمله]
+const L=[
+['آ ا ب','آب بابا با','بابا، آب'],
+['د م','باد بام آدم','بابا آب داد'],
+['ن ر','نان مار باران','مادر نان داد'],
+['س ت','دست سبد ماست','سارا سبد دارد'],
+['و ی','دوا سیب توت','مادر سیب دارد'],
+['ز ش','میز شیر آش','زن نان و آش داد'],
+['ه ک','کتاب ماه کوه','من کتاب دارم'],
+['پ گ','پدر گندم سگ','پدر گندم دارد'],
+['ل ف','گل برف فیل','فردا برف می‌بارد'],
+['خ ق','خانه قلم خرید','قلم در خانه است'],
+['ج چ','چای جان پنج','چای گرم است'],
+['ح ع','علم حمام ساعت','ساعت هشت است'],
+['ص ض غ','صابون وضو باغ','دست را با صابون بشوی'],
+['ط ظ ذ ث ژ','خط ظرف غذا مثل مژه','غذا در ظرف است']];
+const S=[['دواخانه','جای خریدن دوا'],['شفاخانه','جای درمان مریض'],['مکتب','جای درس خواندن'],['نانوایی','جای خریدن نان'],['بانک','جای نگهداری پول'],['خطر','نزدیک نشوید'],['ورود','راه داخل شدن'],['خروج','راه بیرون رفتن']];
+const D='۰۱۲۳۴۵۶۷۸۹',N='صفر یک دو سه چهار پنج شش هفت هشت نه'.split(' ');
+let done=[];try{done=JSON.parse(localStorage.getItem('savad'))||[]}catch(e){}
+const app=document.getElementById('app');
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function el(tag,text,cls,fn,parent=app){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;if(fn)e.onclick=fn;parent.append(e);return e}
+const voice=()=>window.speechSynthesis&&speechSynthesis.getVoices().find(v=>v.lang.startsWith('fa'));
+function say(t){let a=null;try{a=localStorage.getItem('snd:'+t)}catch(e){}if(!a)a=(window.SND||{})[t];if(a){new Audio(a).play().catch(()=>{});return}const v=voice();if(!v){msg.textContent='این دستگاه صدای فارسی ندارد. از یک باسواد بخواهید «'+t+'» را برایتان بخواند.';return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.7;speechSynthesis.speak(u)}
+let msg;
+function page(title){app.innerHTML='';scrollTo(0,0);if(title)el('button','بازگشت به خانه','',home);el('h1',title||'سواد زندگی');msg=el('p','','note');const gd=!title?'سلام! خوش آمدید. امروز با هم درس می‌خوانیم.':title.startsWith('درس')?'روی حرف بزنید و صدایش را بشنوید.':title.startsWith('پنج')?'کلمه‌ها را به ترتیب جمله بزنید.':title==='مرور'?'حرف‌ها را به ترتیب بزنید.':'جواب درست را انتخاب کنید.';if((window.SND||{})[gd])el('button','🔊 راهنما','',()=>say(gd));msg.setAttribute('aria-live','polite')}
+function sparks(){for(let k=0;k<28;k++){const d=el('i','','spark',null,document.body);d.style.cssText=`left:50%;top:50%;color:${['#6fcfab','#7fb8c9','#d9b473'][k%3]};--x:${Math.random()*360-180}px;--y:${Math.random()*360-180}px`;setTimeout(()=>d.remove(),900)}}
+function home(){page();app.insertAdjacentHTML('beforeend','<svg class="hero" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M590 30C540 0 500 60 450 30S370 0 320 34S230 60 180 28S80 6 10 40"/></svg>');const tr=el('div','','row');[['today','درس‌های امروز'],['all','همهٔ درس‌ها']].forEach(([k,t])=>el('button',t,tab===k?'main':'',()=>{tab=k;home()},tr));if(tab==='today')return todayCard();el('h2','مرور و زندگی');btns([['🔁 مرور',review],['📝 آزمون هفتگی',exam],['🏠 کارهای روزمره',life],['📊 گزارش',report],['🎙️ ضبط صدا',record]]);
+el('p','درس‌های تمام‌شده: '+fa(done.length)+' از '+fa(L.length));
+el('i','',null,null,el('div','','bar')).style.width=done.length/L.length*100+'%';
+const box=el('div','','list');
+L.forEach((l,i)=>{const b=el('button','','',()=>lesson(i),box);b.disabled=!done.includes(i)&&(i!==next()||faDone());b.style.animationDelay=i*50+'ms';if(done.includes(i))b.className='done';el('span','درس '+fa(i+1),'',null,b);el('span',l[0],'big',null,b);el('span',done.includes(i)?'✓ تمام':'','note',null,b)});
+el('h2','پیشرفت بیشتر');const a=el('div','','row');el('button','پنج کلمهٔ امروز','main',daily,a);el('button','خواندن پیشرفته','main',stories,a);el('button','ریاضی','main',math,a);el('button','انگلیسی','main',english,a);el('h2','زندگی روزمره');const r=el('div','','row');el('button','اعداد','main',numbers,r);el('button','تابلوها','main',signs,r)}
+const fa=n=>String(n).replace(/\d/g,d=>D[d]);
+function lesson(i){const [letters,words,sentence]=L[i],ls=letters.split(' '),ws=words.split(' ');page('درس '+fa(i+1));
+el('h2','۱. حرف را بشناسید');const r=el('div','','row');const paper=el('div',ls[0],'paper');const forms=el('p','');
+const show=c=>{paper.textContent=c;paper.style.animation='none';paper.offsetWidth;paper.style.animation='';const joins=!'آادذرزژو'.includes(c);forms.textContent='شکل‌ها: تنها '+c+'، '+(joins?'اول '+c+'\u200d ، وسط \u200d'+c+'\u200d ، ':'')+'آخر \u200d'+c};
+ls.forEach(c=>el('button',c,'big',()=>{show(c);say(c)},r));show(ls[0]);
+el('h2','۲. با انگشت بنویسید');const cv=el('canvas','');cv.width=600;cv.height=220;const g=cv.getContext('2d');let down=false;
+const pos=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)*600/b.width,(e.clientY-b.top)*220/b.height]};
+cv.onpointerdown=e=>{down=true;g.strokeStyle='#eefaf7';g.lineWidth=9;g.lineCap='round';g.beginPath();g.moveTo(...pos(e))};
+cv.onpointermove=e=>{if(down){g.lineTo(...pos(e));g.stroke()}};cv.onpointerup=cv.onpointercancel=()=>down=false;
+el('button','پاک کردن','',()=>g.clearRect(0,0,600,220));
+el('h2','۳. بخوانید');const w=el('div','','row');ws.forEach(x=>el('button',x,'big',()=>say(x),w));el('button',sentence,'big',()=>say(sentence));
+el('h2','۴. کلمه را بسازید');practice(i,ws,0)}
+function practice(i,ws,n){const box=el('div','');const word=ws[n],chars=[...word];let at=0;
+el('p','حرف‌ها را به ترتیب بزنید تا این کلمه ساخته شود:','',null,box);el('div',word,'big',null,box);
+const out=el('div','','big',null,box),r=el('div','','row',null,box),fb=el('p','','',null,box);fb.setAttribute('aria-live','polite');
+mix(chars).forEach(c=>{const b=el('button',c,'big',()=>{if(c!==chars[at]){grade(word,false);fb.textContent='✗ دوباره کوشش کنید';fb.className='no';return}at++;b.disabled=true;b.className='big ok';out.textContent=chars.slice(0,at).join('');fb.textContent='';
+if(at===chars.length){fb.textContent='✓ آفرین، درست است';fb.className='ok';sparks();
+el('button',n+1<ws.length?'کلمهٔ بعدی':'تمام کردن درس','main',()=>{box.remove();if(n+1<ws.length)return practice(i,ws,n+1);if(!done.includes(i)){done.push(i);save('savad',done);finish()}home()},box)}},r)})}
+function numbers(){page('اعداد');const r=el('div','','row');N.forEach((n,i)=>el('button',D[i]+'  '+n,'big',()=>say(n),r));
+el('h2','بشمارید');const q=el('div','');const ask=()=>{q.innerHTML='';const k=1+Math.floor(Math.random()*9);el('p','⭐'.repeat(k),'big',null,q);const o=el('div','','row',null,q);
+mix([k,k%9+1,(k+3)%9+1]).forEach(v=>{const b=el('button',D[v],'big',()=>{if(v===k){b.className='big ok';b.textContent='✓ '+D[v];setTimeout(ask,900)}else{b.className='big no';b.textContent='✗ '+D[v]}},o)})};ask()}
+function signs(){page('تابلوها');const box=el('div','','list');S.forEach(([w,m])=>{const b=el('button','','',()=>say(w+'، '+m),box);el('span',w,'big',null,b);el('span',m,'note',null,b)})}
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const W=[
+'سلام:سلام همسایهٔ عزیز|نام:نام من کریم است|خانه:خانهٔ ما نزدیک است|کار:من هر روز کار می‌کنم|روز:امروز روز خوبی است',
+'مادر:مادرم مهربان است|پدر:پدرم در خانه است|برادر:برادرم کار می‌کند|خواهر:خواهرم کتاب می‌خواند|فرزند:فرزندم به مکتب می‌رود',
+'بازار:من به بازار می‌روم|پول:پول را حساب کن|قیمت:قیمت نان چند است|دکان:دکان باز است|خرید:امروز خرید داریم',
+'داکتر:داکتر مریض را دید|دوا:دوا را سر وقت بخور|درد:سرم درد می‌کند|مریض:طفل مریض است|صحت:صحت نعمت بزرگ است',
+'ساعت:ساعت چند است|صبح:صبح زود بیدار شدم|شب:شب آرام است|هفته:هفته هفت روز دارد|ماه:این ماه سرد است',
+'سرک:از سرک با احتیاط بگذر|موتر:موتر ایستاد شد|راست:به طرف راست برو|چپ:دکان در طرف چپ است|کرایه:کرایهٔ موتر را دادم',
+'آرد:یک بوری آرد خریدم|برنج:برنج پخته شد|روغن:روغن قیمت است|گوشت:گوشت تازه است|میوه:میوه برای صحت خوب است',
+'دیگ:دیگ را شستم|کاسه:کاسه پر است|قاشق:قاشق را بیاور|پیاله:پیاله پاک است|چاینک:چاینک گرم است',
+'بشقاب:بشقاب را بگذار|نمک:نمک غذا کم است|شکر:شکر تمام شد|چای:چای تازه است|شیر:شیر را جوش بده',
+'کچالو:کچالو را پوست کن|پیاز:پیاز را ریزه کن|بادنجان:امروز بادنجان می‌پزم|سبزی:سبزی را خوب بشوی|تخم:تخم را پخته کن',
+'سیب:سیب شیرین است|انگور:انگور رسیده است|انار:انار سرخ است|کیله:طفل کیله خورد|تربوز:تربوز سرد است',
+'اتاق:اتاق را پاک کردم|دروازه:دروازه را بسته کن|کلکین:کلکین باز است|فرش:فرش نو است|بالشت:بالشت نرم است',
+'صابون:صابون خلاص شد|جاروب:جاروب کجا است|لباس:لباس را شستم|آب:آب را جوش بده|سطل:سطل پر آب است',
+'چادر:چادر من آبی است|پیراهن:پیراهن نو دوختم|سوزن:سوزن تیز است|تار:تار سفید بیاور|بوت:بوت را پاک کن',
+'سر:سر طفل را بشوی|چشم:چشم من درد دارد|گوش:خوب گوش کن|دست:دست خود را بشوی|پا:پای من خسته است',
+'شوهر:شوهرم سر کار است|دختر:دخترم درس می‌خواند|پسر:پسرم بازی می‌کند|مادرکلان:مادرکلان قصه می‌گوید|همسایه:همسایه مهربان است',
+'پختن:پختن نان را بلدم|شستن:شستن لباس وقت می‌گیرد|دوختن:دوختن را دوست دارم|خواندن:خواندن را یاد می‌گیرم|نوشتن:نوشتن را تمرین می‌کنم',
+'گرم:نان گرم است|سرد:هوا سرد است|پاک:خانه پاک است|تازه:سبزی تازه است|ارزان:کچالو ارزان است',
+'آتش:طفل را از آتش دور نگهدار|گاز:گاز را خاموش کن|برق:به برق دست تر نزن|دود:دود برای صحت ضرر دارد|واکسین:طفل را واکسین کن',
+'تلیفون:تلیفون زنگ می‌زند|شماره:شماره را نوشتم|آدرس:آدرس خانه را یاد بگیر|مکتب:مکتب نزدیک است|کتاب:کتاب را باز کن'];
+function daily(){page('پنج کلمهٔ امروز');const today=new Date().toDateString(),s=load('savadDay',{n:0,date:''});
+if(s.date&&s.date!==today){s.n++;s.date='';save('savadDay',s)}
+const set=W[s.n%W.length].split('|').map(x=>x.split(':'));
+el('p','روز '+fa(s.n+1)+(s.n>=W.length?' (مرور)':'')+'. هر کلمه را بخوانید، سپس جمله‌اش را بسازید.');
+const step=k=>{const box=el('div','');const [w,t]=set[k],parts=t.split(' ');let at=0;
+el('h2','کلمهٔ '+fa(k+1)+' از ۵',null,null,box);el('div',w,'paper',()=>say(w),box);el('button',t,'big',()=>say(t),box);el('p','کلمه‌ها را به ترتیب جمله بزنید:','',null,box);
+const out=el('div','','big',null,box),r=el('div','','row',null,box);
+mix(parts).forEach(p=>{const b=el('button',p,'',()=>{if(p!==parts[at]){grade(w,false);b.className='no';setTimeout(()=>b.className='',400);return}at++;b.disabled=true;b.className='ok';out.textContent=parts.slice(0,at).join(' ');
+if(at===parts.length){sparks();el('button',k<4?'کلمهٔ بعدی':'تمام کردن امروز','main',()=>{box.remove();if(k<4)return step(k+1);s.date=today;save('savadDay',s);const rv=load('savadRev',{});set.forEach(x=>{if(!rv[x[0]])grade(x[0],true)});if(next()<0)finish();home()},box)}},r)})};step(0)}
+const T=[
+['در بازار','احمد به بازار رفت. او دو کیلو برنج و یک کیلو گوشت خرید. بعد با موتر به خانه برگشت.','احمد با چه به خانه برگشت؟','موتر|بایسکل|پیاده'],
+['پیش داکتر','طفل زهرا تب داشت. زهرا او را به شفاخانه برد. داکتر گفت دوا را روز سه بار بدهد.','دوا روز چند بار است؟','سه بار|یک بار|پنج بار'],
+['مکتب دخترم','دخترم هر صبح به مکتب می‌رود. شب کتابش را باز می‌کنیم و با هم می‌خوانیم.','چه وقت با هم می‌خوانند؟','شب|صبح|چاشت'],
+['پیام کاری','سلام. فردا ساعت هشت صبح سر کار بیایید. لباس گرم بپوشید، هوا سرد است.','چه ساعتی باید آمد؟','هشت|ده|دوازده']];
+function stories(){page('خواندن پیشرفته');T.forEach(([h,t,q,o])=>{el('h2',h);el('p',t);el('button','شنیدن متن','',()=>say(t));el('p',q);const r=el('div','','row'),right=o.split('|')[0];mix(o.split('|')).forEach(x=>{const b=el('button',x,'',()=>{const y=x===right;b.className=y?'ok':'no';b.textContent=(y?'✓ ':'✗ ')+x;if(y)sparks()},r)})})}
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const M=[['جمع تا ۱۰','+',()=>{const a=rnd(1,5),b=rnd(1,5);return[a,b,a+b]}],['تفریق','−',()=>{const a=rnd(5,20),b=rnd(1,a-1);return[a,b,a-b]}],['جمع تا ۱۰۰','+',()=>{const a=rnd(10,60),b=rnd(5,39);return[a,b,a+b]}],['ضرب','×',()=>{const a=rnd(2,9),b=rnd(2,9);return[a,b,a*b]}],['تقسیم','÷',()=>{const a=rnd(2,9),b=rnd(2,9);return[a*b,a,b]}],['حساب پول','−',()=>{const a=[50,100,500][rnd(0,2)],b=rnd(1,a/5-1)*5;return[a,b,a-b]}]];
+function math(){page('ریاضی');el('p','از بالا شروع کنید. پنج جواب درست یعنی آن مرحله را یاد گرفته‌اید.');const r=el('div','','row');M.forEach((m,i)=>el('button',m[0],'',()=>drill(i),r))}
+function drill(i){const [name,op,make]=M[i];page(name);el('button','همهٔ مرحله‌ها','',math);let score=0;const box=el('div','');
+const ask=()=>{box.innerHTML='';const [a,b,c]=make();el('p','جواب درست: '+fa(score)+' از ۵','note',null,box);
+if(i===5)el('p','شما '+fa(a)+' افغانی دادید و جنس '+fa(b)+' افغانی است. چقدر پس می‌گیرید؟','',null,box);
+const q=el('div',fa(a+' '+op+' '+b+' = ؟'),'paper eq',null,box);q.dir='ltr';
+if(i<2||i===3){const sh=['🎈','⭐','🌸','🍎','🦋'][rnd(0,4)],pic=el('div','','pics',null,box);pic.dir='ltr';
+const group=(k,c)=>{const d=el('span','','group '+c,null,pic);for(let j=0;j<k;j++)el('span',sh,'sh',null,d).style.animationDelay=j*60+'ms'};
+if(i===0){group(a,'');el('b','+',null,null,pic);group(b,'')}else if(i===1){group(a-b,'');group(b,'gone')}else for(let j=0;j<a;j++)group(b,'')}
+const o=el('div','','row',null,box);mix([c,c+1,c>1?c-1:c+2]).forEach(v=>{const x=el('button',fa(v),'big',()=>{if(v!==c){x.className='big no';x.textContent='✗ '+fa(v);return}score++;sparks();[...o.children].forEach(n=>n.disabled=true);x.className='big ok';q.textContent=fa(a+' '+op+' '+b+' = '+c);setTimeout(()=>{if(score<5)return ask();passMath(i);box.innerHTML='';el('p','✓ آفرین! این مرحله را تمام کردید.','big ok',null,box)},1800)},o)})};ask()}
+function next(){return L.findIndex((l,i)=>!done.includes(i))}
+function doneToday(){return load('savadGoal',{}).last===new Date().toDateString()}
+function streak(){const g=load('savadGoal',{}),y=new Date();y.setDate(y.getDate()-1);return g.last===new Date().toDateString()||g.last===y.toDateString()?g.streak:0}
+let tab='today';
+const today=()=>new Date().toDateString();
+const faDone=()=>load('savadFa','')===today();
+const mathState=()=>load('savadMath',{passed:[],last:''});
+function complete(){if(!doneToday()&&faDone()&&mathState().last===today()){save('savadGoal',{last:today(),streak:streak()+1});sparks()}}
+function finish(){save('savadFa',today());complete()}
+function passMath(i){const m=mathState();if(!m.passed.includes(i))m.passed.push(i);m.last=today();save('savadMath',m);complete()}
+function todayCard(){let date;try{date=new Intl.DateTimeFormat('fa-AF-u-ca-persian',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date())}catch(e){date=today()}
+el('p','امروز '+date);el('p','روزهای پیاپی: '+fa(streak()),'note');
+const card=(title,ok,info,go)=>{const c=el('div','','today');el('h2',title,null,null,c);el('p',ok?'✓ انجام شد':info,ok?'ok':'',null,c);if(!ok)el('button','شروع','main',go,c)};
+const n=next();card('📖 فارسی',faDone(),n<0?'پنج کلمهٔ امروز':'درس '+fa(n+1)+': حروف '+(L[n]||[''])[0],()=>n<0?daily():lesson(n));
+const m=mathState();let k=M.findIndex((x,i)=>!m.passed.includes(i));if(k<0)k=new Date().getDate()%M.length;
+card('🔢 ریاضی',m.last===today(),M[k][0]+'، پنج سؤال',()=>drill(k));
+const en=load('savadEn',{done:[],last:''});card('🔤 انگلیسی',en.last===today(),'حروف '+EG[enNext()].map(x=>x[0]).join(' '),()=>enLesson(enNext()));
+if(doneToday())el('p','🌟 آفرین! هر دو درس امروز را تمام کردید. 🎈','big ok')}
+const E='A:اِی:apple:سیب|B:بی:book:کتاب|C:سی:cup:پیاله|D:دی:door:دروازه|E:ای:egg:تخم|F:اِف:fish:ماهی|G:جی:girl:دختر|H:اِیچ:house:خانه|I:آی:ice:یخ|J:جِی:juice:آب میوه|K:کِی:key:کلید|L:اِل:lamp:چراغ|M:اِم:milk:شیر|N:اِن:name:نام|O:او:orange:مالته|P:پی:pen:قلم|Q:کیو:queen:ملکه|R:آر:rice:برنج|S:اِس:sun:آفتاب|T:تی:tea:چای|U:یو:uncle:کاکا|V:وی:van:موتر وَن|W:دَبل‌یو:water:آب|X:اِکس:box:صندوق|Y:وای:yellow:زرد|Z:زی:zero:صفر'.split('|').map(x=>x.split(':'));
+const EG=[[0,4],[4,8],[8,12],[12,16],[16,21],[21,26]].map(([a,b])=>E.slice(a,b));
+function enNext(){const d=load('savadEn',{done:[]}).done,k=EG.findIndex((g,i)=>!d.includes(i));return k<0?new Date().getDate()%EG.length:k}
+function sayEn(t){if(!window.speechSynthesis){msg.textContent='این دستگاه صدا ندارد.';return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.7;speechSynthesis.speak(u)}
+function english(){page('انگلیسی');el('p','هر حرف دو شکل دارد: بزرگ و کوچک.');const r=el('div','','row');EG.forEach((g,i)=>{const b=el('button',g.map(x=>x[0]+x[0].toLowerCase()).join(' '),load('savadEn',{done:[]}).done.includes(i)?'ok':'',()=>enLesson(i),r);b.dir='ltr'})}
+function enLesson(i){const g=EG[i];page('انگلیسی: درس '+fa(i+1));el('h2','۱. حرف را بشناسید');const r=el('div','','row');r.dir='ltr';const paper=el('div','','paper');paper.dir='ltr';const info=el('p','','big');let cur;
+const show=x=>{cur=x;paper.textContent=x[0]+' '+x[0].toLowerCase();info.textContent='نام حرف: '+x[1]+'، مثال: \u2066'+x[2]+'\u2069 یعنی '+x[3]};
+g.forEach(x=>{const b=el('button',x[0]+x[0].toLowerCase(),'big',()=>{show(x);sayEn(x[0])},r)});show(g[0]);el('button','شنیدن مثال','',()=>sayEn(cur[2]));
+el('h2','۲. بزرگ و کوچک را بنویسید');const cv=el('canvas','');cv.width=600;cv.height=220;const c=cv.getContext('2d');let down=false;const pos=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)*600/b.width,(e.clientY-b.top)*220/b.height]};
+cv.onpointerdown=e=>{down=true;c.strokeStyle='#eefaf7';c.lineWidth=8;c.lineCap='round';c.beginPath();c.moveTo(...pos(e))};cv.onpointermove=e=>{if(down){c.lineTo(...pos(e));c.stroke()}};cv.onpointerup=cv.onpointercancel=()=>down=false;el('button','پاک کردن','',()=>c.clearRect(0,0,600,220));
+el('h2','۳. حرف کوچک را پیدا کنید');const q=el('div',''),list=mix(g);const ask=n=>{q.innerHTML='';const x=list[n];el('div',x[0],'paper',null,q);const o=el('div','','row',null,q);const others=mix(g.filter(y=>y!==x)).slice(0,2);mix([x,...others]).forEach(y=>{const b=el('button',y[0].toLowerCase(),'big',()=>{if(y!==x){b.className='big no';return}sparks();[...o.children].forEach(k=>k.disabled=true);b.className='big ok';setTimeout(()=>{if(n+1<list.length)return ask(n+1);const s=load('savadEn',{done:[],last:''});if(!s.done.includes(i))s.done.push(i);s.last=today();save('savadEn',s);q.innerHTML='';el('p','✓ آفرین! این درس تمام شد.','big ok',null,q)},900)},o);b.dir='ltr'})};ask(0)}
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);d.setHours(0,0,0,0);return d.getTime()};
+const WL=()=>W.flatMap(x=>x.split('|').map(y=>y.split(':')));
+function grade(w,ok){const r=load('savadRev',{}),box=ok?Math.min((r[w]?r[w].box:0)+1,4):0;r[w]={box,due:day([1,2,4,7,14][box])};save('savadRev',r)}
+function btns(list,parent){const r=el('div','','row',null,parent);list.forEach(([t,f])=>el('button',t,'',f,r))}
+function choose(box,opts,right,then){const o=el('div','','row',null,box);let first=true;mix(opts).forEach(v=>{const b=el('button',v,'big',()=>{if(v!==right){first=false;b.className='big no';return}[...o.children].forEach(n=>n.disabled=true);b.className='big ok';sparks();setTimeout(()=>then(first),900)},o)})}
+function review(){page('مرور');const due=Object.entries(load('savadRev',{})).filter(([w,x])=>x.due<=Date.now()).map(x=>x[0]).slice(0,10);
+if(!due.length){el('p','امروز کلمه‌ای برای مرور ندارید.');return}const box=el('div','');
+const ask=n=>{box.innerHTML='';if(n>=due.length){el('p','✓ مرور امروز تمام شد.','big ok',null,box);return}const w=due[n],c=[...w];let at=0,clean=true;
+el('div',w,'paper',()=>say(w),box);el('p','حرف‌ها را به ترتیب بزنید:','',null,box);const r=el('div','','row',null,box);
+mix(c).forEach(ch=>{const b=el('button',ch,'big',()=>{if(ch!==c[at]){clean=false;b.className='big no';return}b.disabled=true;b.className='big ok';if(++at===c.length){grade(w,clean);setTimeout(()=>ask(n+1),900)}},r)})};ask(0)}
+function exam(){page('آزمون هفتگی');const all=WL(),pool=mix(all.filter(([w,t])=>t.split(' ').includes(w))).slice(0,5),box=el('div','');let score=0;
+const ask=n=>{box.innerHTML='';if(n>=10){const h=load('savadExam',[]);h.push({d:new Date().toLocaleDateString('fa-AF-u-ca-persian'),score});save('savadExam',h.slice(-12));el('p','🌟 '+fa(score)+' از ۱۰ را بار اول درست جواب دادید.','big ok',null,box);return}
+el('p','سؤال '+fa(n+1)+' از ۱۰','note',null,box);const next=ok=>{if(ok)score++;ask(n+1)};
+if(n<5){const [w,t]=pool[n];el('p',t.split(' ').map(x=>x===w?'ـــــ':x).join(' '),'big',null,box);choose(box,[w,...mix(all.map(x=>x[0]).filter(x=>x!==w)).slice(0,2)],w,next)}
+else{const a=rnd(2,20),b=rnd(1,a-1),p=n%2,c=p?a+b:a-b;el('div',fa(a+(p?' + ':' − ')+b)+' = ؟','paper eq',null,box).dir='ltr';choose(box,[c,c+1,c+2].map(fa),fa(c),next)}};ask(0)}
+function field(label,key){el('p',label);const i=el('input','');i.value=load(key,'');i.oninput=()=>save(key,i.value);return i}
+function life(){page('کارهای روزمره');btns([['✍️ نام و آدرس',myInfo],['📞 تلیفون',phone],['🕒 ساعت',clock],['🛒 فهرست خرید',shop],['📅 تاریخ انقضا',expiry],['💵 پول',()=>drill(5)]])}
+function myInfo(){page('نام و آدرس');el('p','بار اول یک باسواد کمک کند. سپس از روی آن بنویسید.','note');
+[['نام من','savadName'],['نام فرزندان','savadKids'],['آدرس خانه','savadAddr']].forEach(([l,k])=>{const i=field(l,k),p=el('div',i.value,'big');i.addEventListener('input',()=>p.textContent=i.value)});
+const cv=el('canvas','');cv.width=600;cv.height=220;const g=cv.getContext('2d');let on=false;const at=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)*600/b.width,(e.clientY-b.top)*220/b.height]};
+cv.onpointerdown=e=>{on=true;g.strokeStyle='#eefaf7';g.lineWidth=7;g.lineCap='round';g.beginPath();g.moveTo(...at(e))};cv.onpointermove=e=>{if(on){g.lineTo(...at(e));g.stroke()}};cv.onpointerup=cv.onpointercancel=()=>on=false;el('button','پاک کردن','',()=>g.clearRect(0,0,600,220))}
+function phone(){page('تلیفون');const goal='07'+String(rnd(10000000,99999999));let typed='';el('p','این شماره را وارد کنید:');el('div',fa(goal),'big').dir='ltr';const out=el('div','','paper eq');out.dir='ltr';const k=el('div','','row');k.dir='ltr';
+[...'1234567890'].forEach(d=>el('button',fa(d),'big',()=>{if(typed.length<10)typed+=d;out.textContent=fa(typed);if(typed===goal)sparks()},k));el('button','پاک کردن','',()=>{typed='';out.textContent=''});
+el('h2','شمارهٔ یک آشنا');field('نام','savadCName');const i=field('شماره','savadCNum');i.type='tel';i.dir='ltr'}
+function clock(){page('ساعت');const box=el('div','');const ask=()=>{box.innerHTML='';const h=rnd(1,12);el('div',String.fromCodePoint(0x1F550+h-1),'paper',null,box);el('p','ساعت چند است؟','',null,box);choose(box,[h,h%12+1,(h+4)%12+1].map(fa),fa(h),ask)};ask()}
+function shop(){page('فهرست خرید');let list=load('savadShop',[]);const items=el('div','','row'),mine=el('div','','list');
+const draw=()=>{mine.innerHTML='';list.forEach((x,i)=>el('button','✓ '+x,'big',()=>{list.splice(i,1);save('savadShop',list);draw()},mine))};
+['نان','آرد','برنج','روغن','شیر','تخم','کچالو','پیاز','چای','شکر','صابون','نمک'].forEach(x=>el('button',x,'',()=>{if(!list.includes(x))list.push(x);save('savadShop',list);say(x);draw()},items));el('h2','فهرست من (بعد از خرید، روی آن بزنید)');app.append(mine);draw()}
+function expiry(){page('تاریخ انقضا');el('p','EXP یعنی تاریخ ختم. اول سال و بعد ماه میلادی را ببینید. دربارهٔ دوا همیشه از داکتر یا دواساز هم بپرسید.');const box=el('div','');
+const ask=()=>{box.innerHTML='';const n=new Date(),d=new Date(n.getFullYear(),n.getMonth()+(Math.random()<.5?-rnd(1,14):rnd(1,14)),1),f=x=>String(x.getMonth()+1).padStart(2,'0')+'/'+x.getFullYear();
+el('p','امروز: '+f(n),'',null,box);el('div','EXP '+f(d),'paper eq',null,box).dir='ltr';choose(box,['تاریخ دارد','تاریخ گذشته'],d>n?'تاریخ دارد':'تاریخ گذشته',ask)};ask()}
+function report(){page('گزارش پیشرفت');const r=load('savadRev',{}),e=load('savadEn',{done:[]}),hard=Object.keys(r).filter(w=>r[w].box===0);
+[['درس‌های حروف',done.length+' از '+L.length],['دسته‌های کلمه',load('savadDay',{n:0}).n+(load('savadDay',{}).date?1:0)],['مراحل ریاضی',mathState().passed.length+' از '+M.length],['درس‌های انگلیسی',e.done.length+' از '+EG.length],['روزهای پیاپی',streak()]].forEach(([a,b])=>el('p',a+': '+fa(b)));
+el('h2','کلمه‌های دشوار');el('p',hard.join('، ')||'هنوز ثبت نشده');el('h2','آزمون‌ها');load('savadExam',[]).forEach(x=>el('p',x.d+': '+fa(x.score)+' از ۱۰'))}
+function record(){page('ضبط صدا');el('p','یک باسواد کلمه را انتخاب کند، دکمه را بزند، بخواند و دوباره بزند. بعد برنامه همین صدا را پخش می‌کند.');
+const s=el('select','');[...new Set([...Object.keys(window.SND||{}),...L.flatMap(l=>[...l[0].split(' '),...l[1].split(' '),l[2]]),...WL().flat()])].forEach(t=>el('option',t,'',null,s));let rec;
+const b=el('button','شروع ضبط','main',async()=>{if(rec){rec.stop();return}try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),parts=[],t=s.value;rec=new MediaRecorder(st);b.textContent='پایان ضبط';
+rec.ondataavailable=e=>parts.push(e.data);rec.onstop=()=>{st.getTracks().forEach(x=>x.stop());const fr=new FileReader();fr.onload=()=>{try{localStorage.setItem('snd:'+t,fr.result);msg.textContent='✓ صدا ذخیره شد.'}catch(e){msg.textContent='حافظه پر است؛ صدا ذخیره نشد.'}};fr.readAsDataURL(new Blob(parts,{type:rec.mimeType}));rec=null;b.textContent='شروع ضبط'};rec.start()}catch(e){msg.textContent='میکروفون در دسترس نیست. اجازهٔ آن را بدهید یا نسخهٔ میزبانی‌شده را باز کنید.'}});
+const step=d=>{s.selectedIndex=Math.max(0,Math.min(s.options.length-1,s.selectedIndex+d));say(s.value)};btns([['🔊 شنیدن',()=>step(0)],['قبلی',()=>step(-1)],['بعدی',()=>step(1)],['حذف ضبط من',()=>{try{localStorage.removeItem('snd:'+s.value)}catch(e){}msg.textContent='ضبط شما حذف شد.'}]],app)}
+if(typeof navigator!=='undefined'&&navigator.serviceWorker)navigator.serviceWorker.register('sw.js').catch(()=>{});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&app.querySelector('.today'))home()});
+home();
+</script></body></html>
